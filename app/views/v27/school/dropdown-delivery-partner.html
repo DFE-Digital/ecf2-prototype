@@ -12,6 +12,15 @@
 {% set leadProvider = 'Ambition Institute' %}
 {% endif %}
 
+{# Research variant for the dropdown page:
+   a = no "will confirm" line above the buttons
+   b = keep the line, clearer wording (default) #}
+{% if data['dropdownVariant'] == 'a' %}
+{% set dropdownVariant = 'a' %}
+{% else %}
+{% set dropdownVariant = 'b' %}
+{% endif %}
+
 {% set pageName = "Which delivery partner will be training " + name + "?" %}
 
 {% block beforeContent %}
@@ -54,7 +63,9 @@
           <p class='govuk-body'>Your delivery partner might be the same organisation as your appropriate body, but it may use a slightly different name.</p>"
       }) }}
 
-      <p class="govuk-body">If you do not know who your delivery partner is, {{ leadProvider }} will confirm which delivery partner your school will work with.</p>
+      {% if dropdownVariant == 'b' %}
+      <p class="govuk-body">If you do not know who your delivery partner is, select ‘I do not know’. {{ leadProvider }} will confirm it with you. You do not need to do anything else about the delivery partner.</p>
+      {% endif %}
 
       <div class="govuk-button-group">
         <button class="govuk-button">Continue</button>

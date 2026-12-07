@@ -177,12 +177,18 @@ href: "javascript:window.history.back()"
             {% set lp = 'Ambition Institute' %}
             {% endif %}
 
+            {# Delivery partner row value.
+               Not known: plain "Not known yet", with a hint saying who confirms it
+               and that the school has nothing more to do on this question only.
+               Known: the delivery partner's name, as text. #}
             {% if data['deliveryPartner'] == 'Not known yet' %}
-            {% set dp = lp + ' will confirm' %}
+            {% set dpValue = {
+            html: "Not known yet<br><span class='govuk-hint govuk-!-margin-bottom-0'>Your lead provider will confirm this. You do not need to do anything else about the delivery partner.</span>"
+            } %}
             {% elseif data['deliveryPartner'] %}
-            {% set dp = data['deliveryPartner'] %}
+            {% set dpValue = { text: data['deliveryPartner'] } %}
             {% else %}
-            {% set dp = 'London District East TSH' %}
+            {% set dpValue = { text: 'London District East TSH' } %}
             {% endif %}
 
             {% set dpPages = {
@@ -337,7 +343,7 @@ href: "javascript:window.history.back()"
             {% set trainingRows = trainingRows.concat([
             {
             key: { text: "Delivery partner" },
-            value: { text: dp },
+            value: dpValue,
             actions: dpActions
             }
             ]) %}

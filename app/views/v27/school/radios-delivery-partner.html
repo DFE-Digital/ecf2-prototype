@@ -12,6 +12,15 @@
 {% set leadProvider = 'Ambition Institute' %}
 {% endif %}
 
+{# Research variant for the radios page:
+   a = as now: delivery partners, then "or", then "I do not know" with the lead provider hint (default)
+   b = "I do not know" first with no hint, then "or", then the delivery partners #}
+{% if data['radiosVariant'] == 'b' %}
+{% set radiosVariant = 'b' %}
+{% else %}
+{% set radiosVariant = 'a' %}
+{% endif %}
+
 {% set pageName = "Which delivery partner will be training " + name + "?" %}
 
 {% if data['deliveryPartner'] == 'Not known yet' %}
@@ -20,6 +29,17 @@
 {% set selectedDp = data['deliveryPartner'] %}
 {% endif %}
 
+{% if radiosVariant == 'b' %}
+{% set dpItems = [
+  {
+    value: "not-known",
+    text: "I do not know"
+  },
+  {
+    divider: "or"
+  }
+].concat(deliveryPartners) %}
+{% else %}
 {% set dpItems = deliveryPartners.concat([
   {
     divider: "or"
@@ -32,6 +52,7 @@
     }
   }
 ]) %}
+{% endif %}
 
 {% block beforeContent %}
 {{ govukBackLink({
