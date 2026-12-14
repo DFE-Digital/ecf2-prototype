@@ -178,12 +178,13 @@ href: "javascript:window.history.back()"
             {% endif %}
 
             {# Delivery partner row value.
-               Not known: plain "Not known yet", with a hint saying who confirms it
-               and that the school has nothing more to do on this question only.
+               Not known: "Not known yet", with a hint naming the lead provider (lp)
+               and saying the school has nothing to do about this.
+               {{ }} doesn't work inside a quoted string, so lp is joined with +.
                Known: the delivery partner's name, as text. #}
             {% if data['deliveryPartner'] == 'Not known yet' %}
             {% set dpValue = {
-            html: "Not known yet<br><span class='govuk-hint govuk-!-margin-bottom-0'>Your lead provider will confirm this. You do not need to do anything else about the delivery partner.</span>"
+            html: "Not known yet<br><span class='govuk-hint govuk-!-margin-bottom-0'>" + lp + " will confirm it with your school. You do not need to do anything about this.</span>"
             } %}
             {% elseif data['deliveryPartner'] %}
             {% set dpValue = { text: data['deliveryPartner'] } %}
